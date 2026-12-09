@@ -1,0 +1,118 @@
+// Resources for the HashCheck "Checksums" property sheet page.
+// Control IDs must match the constants in src/hashprop.rs.
+//
+// This is a template: build.rs replaces @VERSION@, @VERSION_COMMA@ and
+// @MANIFEST@ before compiling it.
+
+#include <windows.h>
+#include <commctrl.h>
+
+#define IDC_PROG_TOTAL      101
+#define IDC_PAUSE           103
+#define IDC_STOP            104
+#define IDD_HASHPROP        300
+#define IDC_LIST            301
+#define IDC_STATUSBOX       302
+#define IDC_STATUS_TEXT     303
+#define IDC_VERIFY_LABEL    304
+#define IDC_VERIFY_EDIT     305
+#define IDC_VERIFY_RESULT   306
+#define IDC_COPY            307
+#define IDC_FILE_LABEL      310
+#define IDC_FILE_NAME       311
+#define IDC_SIZE_LABEL      312
+#define IDC_FILE_SIZE       313
+#define IDC_CRC_LABEL       320
+#define IDC_CRC_EDIT        321
+#define IDC_CRC_COPY        322
+#define IDC_MD5_LABEL       323
+#define IDC_MD5_EDIT        324
+#define IDC_MD5_COPY        325
+#define IDC_SHA_LABEL       326
+#define IDC_SHA_EDIT        327
+#define IDC_SHA_COPY        328
+#define IDC_WARN_TEXT       330
+#define IDC_WARN_START      331
+#define IDC_VERSION         340
+#define IDC_LINK            341
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+// Single-file and multi-file controls share the top area (y 7..95); the
+// page shows one set and hides the other. The warning overlays the same area.
+IDD_HASHPROP DIALOGEX 0, 0, 227, 218
+    STYLE    DS_SHELLFONT | WS_CAPTION
+    FONT     8, "MS Shell Dlg"
+{
+    // Single file
+    LTEXT           "File:",    IDC_FILE_LABEL,    7,   9,  33,   8, NOT WS_VISIBLE
+    LTEXT           "",         IDC_FILE_NAME,    42,   9, 178,   8, SS_NOPREFIX | SS_ENDELLIPSIS | NOT WS_VISIBLE
+    LTEXT           "Size:",    IDC_SIZE_LABEL,    7,  21,  33,   8, NOT WS_VISIBLE
+    LTEXT           "",         IDC_FILE_SIZE,    42,  21, 178,   8, SS_NOPREFIX | NOT WS_VISIBLE
+    LTEXT           "CRC-32:",  IDC_CRC_LABEL,     7,  39,  33,   8, NOT WS_VISIBLE
+    EDITTEXT                    IDC_CRC_EDIT,     42,  37, 140,  14, ES_READONLY | ES_AUTOHSCROLL | NOT WS_VISIBLE
+    PUSHBUTTON      "Copy",     IDC_CRC_COPY,    186,  37,  34,  14, WS_DISABLED | NOT WS_VISIBLE
+    LTEXT           "MD5:",     IDC_MD5_LABEL,     7,  57,  33,   8, NOT WS_VISIBLE
+    EDITTEXT                    IDC_MD5_EDIT,     42,  55, 140,  14, ES_READONLY | ES_AUTOHSCROLL | NOT WS_VISIBLE
+    PUSHBUTTON      "Copy",     IDC_MD5_COPY,    186,  55,  34,  14, WS_DISABLED | NOT WS_VISIBLE
+    LTEXT           "SHA-256:", IDC_SHA_LABEL,     7,  75,  33,   8, NOT WS_VISIBLE
+    EDITTEXT                    IDC_SHA_EDIT,     42,  73, 140,  24, ES_READONLY | ES_MULTILINE | NOT WS_VISIBLE
+    PUSHBUTTON      "Copy",     IDC_SHA_COPY,    186,  73,  34,  14, WS_DISABLED | NOT WS_VISIBLE
+
+    // Several files
+    CONTROL         "", IDC_LIST, "SysListView32", WS_TABSTOP | WS_BORDER | LVS_REPORT | LVS_OWNERDATA | LVS_SHOWSELALWAYS | NOT WS_VISIBLE, 7, 7, 213, 88
+
+    // Confirmation for large selections
+    LTEXT           "",                IDC_WARN_TEXT,    7,   7, 213,  56, SS_NOPREFIX | NOT WS_VISIBLE
+    PUSHBUTTON      "S&tart hashing",  IDC_WARN_START,   7,  66,  70,  14, WS_TABSTOP | NOT WS_VISIBLE
+
+    // Verify
+    LTEXT           "&Verify:", IDC_VERIFY_LABEL,  7, 103,  33,   8
+    EDITTEXT                    IDC_VERIFY_EDIT,  42, 101, 178,  14, ES_AUTOHSCROLL | WS_TABSTOP
+    LTEXT           "",         IDC_VERIFY_RESULT,42, 118, 178,   8, SS_NOPREFIX | SS_ENDELLIPSIS
+
+    // Progress
+    GROUPBOX        "Progress", IDC_STATUSBOX,     7, 131, 213,  46, WS_GROUP
+    CONTROL         "", IDC_PROG_TOTAL, "msctls_progress32", PBS_SMOOTH, 13, 144, 201, 8
+    LTEXT           "",         IDC_STATUS_TEXT,  13, 160, 201,   8, SS_NOPREFIX | SS_ENDELLIPSIS
+
+    // Buttons
+    PUSHBUTTON      "&Copy",    IDC_COPY,          7, 185,  60,  14, BS_SPLITBUTTON | WS_TABSTOP | WS_DISABLED
+    PUSHBUTTON      "&Pause",   IDC_PAUSE,       116, 185,  50,  14, WS_TABSTOP | WS_GROUP
+    PUSHBUTTON      "&Stop",    IDC_STOP,        170, 185,  50,  14, WS_TABSTOP
+
+    // Footer
+    LTEXT           "Version @VERSION@", IDC_VERSION, 7, 205, 80, 8, SS_NOPREFIX
+    CONTROL         "<a href=""https://github.com/T3rm1/hashcheck-rust"">github.com/T3rm1/hashcheck-rust</a>", IDC_LINK, "SysLink", WS_TABSTOP | LWS_RIGHT, 90, 205, 130, 8
+}
+
+// Common Controls v6 manifest, used for the page's activation context.
+2 RT_MANIFEST "@MANIFEST@"
+
+VS_VERSION_INFO VERSIONINFO
+    FILEVERSION     @VERSION_COMMA@
+    PRODUCTVERSION  @VERSION_COMMA@
+    FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
+    FILEFLAGS       0
+    FILEOS          VOS_NT_WINDOWS32
+    FILETYPE        VFT_DLL
+    FILESUBTYPE     VFT2_UNKNOWN
+{
+    BLOCK "StringFileInfo"
+    {
+        BLOCK "040904B0"
+        {
+            VALUE "FileDescription",  "HashCheck Shell Extension (Rust)"
+            VALUE "FileVersion",      "@VERSION@"
+            VALUE "InternalName",     "hashcheck"
+            VALUE "LegalCopyright",   "Based on HashCheck by Kai Liu"
+            VALUE "OriginalFilename", "hashcheck.dll"
+            VALUE "ProductName",      "HashCheck (Rust)"
+            VALUE "ProductVersion",   "@VERSION@"
+        }
+    }
+    BLOCK "VarFileInfo"
+    {
+        VALUE "Translation", 0x0409, 1200
+    }
+}
